@@ -1,0 +1,238 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f2f4f8;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* ================= TOP BAR ================= */
+
+.topbar {
+    height: 60px;
+    background: linear-gradient(90deg, #1abc9c, #2ecc71);
+    color: white;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box {
+    padding: 10px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+    height: 50px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #2ecc71;
+    box-shadow: 0 0 5px rgba(46,204,113,0.3);
+}
+
+/* ================= FILTER BAR ================= */
+
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+}
+
+.filter-bar button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #ecf0f1;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.filter-bar button:hover {
+    background: #dfe6e9;
+}
+
+.filter-bar button.active {
+    background: #2ecc71;
+    color: white;
+}
+
+/* ================= MAP ================= */
+
+#map {
+    flex: 1;
+    position: absolute;
+    top: 160px;   /* 60 + 50 + 50 */
+    bottom: 0;
+    width: 100%;
+}
+
+/* ================= BOTTOM PANEL ================= */
+
+.bottom-panel {
+    /* position: fixed; */
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 300px;
+    background: white;
+    padding: 18px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+    border-radius: 20px 20px 0 0;
+    transition: bottom 0.3s ease;
+    z-index: 9999;
+}
+
+.bottom-panel .info h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.bottom-panel .info p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.actions button {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+    background: #2ecc71;
+    color: white;
+}
+
+.actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Different Button Colors */
+
+.actions button:nth-child(1) {
+    background: #3498db; /* Find Parking */
+}
+
+.actions button:nth-child(2) {
+    background: #2ecc71; /* Book */
+}
+
+.actions button:nth-child(3) {
+    background: #9b59b6; /* Nearest */
+}
+
+.actions button:nth-child(4) {
+    background: #e67e22; /* Navigate */
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 600px) {
+
+    .topbar {
+        font-size: 16px;
+    }
+
+    .actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bottom-panel {
+        padding: 15px;
+    }
+}
+
+/* ================= COLLAPSIBLE PANEL ================= */
+
+.bottom-panel {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 300px;
+    background: white;
+    padding: 18px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+    border-radius: 20px 20px 0 0;
+    transition: transform 0.3s ease;
+    z-index: 9999;
+}
+
+/* Hidden state */
+.bottom-panel.closed {
+    transform: translateY(240px);
+}
+
+
+/* Drag bar */
+.drag-handle {
+    width: 50px;
+    height: 5px;
+    background: #ccc;
+    border-radius: 5px;
+    margin: 0 auto 10px;
+    cursor: pointer;
+}
+
+.slot-label {
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    color: black;
+}
+
+.slot-label{
+    font-size:10px;
+    font-weight:bold;
+    color:black;
+    background:white;
+    padding:2px 4px;
+    border-radius:4px;
+    border:1px solid #333;
+    text-align:center;
+}
+
+.filter-bar button.active{
+background:#2ecc71;
+color:white;
+}
